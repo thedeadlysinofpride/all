@@ -1,0 +1,34 @@
+#include <chrono>
+#include <iostream>
+#include <thread>
+
+void task1() {
+  std::cout << "Thread 1 is running. ID: " << std::this_thread::get_id()
+            << std::endl;
+}
+void task2() {
+  std::cout << "Thread 2 is running. ID: " << std::this_thread::get_id()
+            << std::endl;
+}
+
+int main() {
+  std::thread t1(task1), t2(task2);
+
+  std::cout << "t1 ID: " << t1.get_id() << std::endl;
+  std::cout << "t2 ID: " << t2.get_id() << std::endl;
+
+  if (t1.joinable()) {
+    t1.join();
+    std::cout << "t1 joined" << std::endl;
+  }
+
+  if (t2.joinable()) {
+    t2.detach();
+    std::cout << "t2 detached" << std::endl;
+  }
+
+  std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  std::cout << "Main thread finished." << std::endl;
+
+  return 0;
+}
